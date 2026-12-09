@@ -8,9 +8,9 @@ router.get('/', function(req, res, next) {
   res.render('index', { title: 'Race', counter: req.session.counter });
 });
 
-/* Страница входа и регистрации */
+/* GET login/registration page. */
 router.get('/logreg', function(req, res, next) {
-  res.render('logreg', { title: 'Вход' });
+  res.render('logreg', { title: 'Вход', error: null });
 });
 
 /* POST login/registration page. */
@@ -21,7 +21,7 @@ router.post('/logreg', async function(req, res, next) {
   console.log(password)
 
   if (!username || !password) {
-    return res.render('logreg', { title: 'Вход' })
+    return res.render('logreg', { title: 'Вход', error: null })
   }
 
   var users = await User.find({ username: username })
@@ -38,7 +38,7 @@ router.post('/logreg', async function(req, res, next) {
       req.session.user_id = foundUser._id
       res.redirect('/')
     } else {
-      res.render('logreg', { title: 'Вход' })
+      res.render('logreg', { title: 'Вход', error: 'Пароль неверный' })
     }
   }
 });
