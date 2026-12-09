@@ -7,4 +7,9 @@ router.get('/', function(req, res, next) {
   res.render('index', { title: 'Race', counter: req.session.counter });
 });
 
+/* Страница входа и регистрации */
+router.get('/logreg', function(req, res, next) {
+  res.render('logreg', { title: 'Вход' });
+});
+
 module.exports = router;
