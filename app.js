@@ -7,6 +7,8 @@ var logger = require('morgan');
 var mongoose = require('mongoose');
 mongoose.connect('mongodb://127.0.0.1:27017/race2026');
 var session = require('express-session');
+var MongoStoreLib = require('connect-mongo');
+var MongoStore = MongoStoreLib.default || MongoStoreLib;
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var itemsRouter = require('./routes/items');
@@ -29,7 +31,8 @@ app.use(session({
   cookie: { maxAge: 60 * 1000 },
   proxy: true,
   resave: true,
-  saveUninitialized: true
+  saveUninitialized: true,
+  store: MongoStore.create({ mongoUrl: 'mongodb://127.0.0.1:27017/race2026' })
 }));
 
 app.use('/', indexRouter);
